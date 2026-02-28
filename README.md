@@ -96,6 +96,4 @@ Obtain an API key from [Groq Console](https://console.groq.com/).
 - **Structured output:** The engine uses `llm.with_structured_output(AuditResponse)` for reliable JSON responses.
 - **Prompt escaping:** In `ChatPromptTemplate` strings, escape literal curly braces as `{{` and `}}`.
 
-## License
 
-See repository license file if present.
