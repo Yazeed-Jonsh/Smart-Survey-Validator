@@ -96,4 +96,17 @@ Obtain an API key from [Groq Console](https://console.groq.com/).
 - **Structured output:** The engine uses `llm.with_structured_output(AuditResponse)` for reliable JSON responses.
 - **Prompt escaping:** In `ChatPromptTemplate` strings, escape literal curly braces as `{{` and `}}`.
 
+## 🌟 Team Members
 
+- **Weam Abbas**
+- **Yazeed AlOmari**
+- **Norah Alotaibi**
+- **Norah2khalid**
+
+
+
+## 🖥️ Project Demo
+![Streamlit App Screenshot](image/image-1.png)
+
+![Streamlit App Screenshot](image/image.png)
+> This is a screenshot of the main interface of the application built using Streamlit.
