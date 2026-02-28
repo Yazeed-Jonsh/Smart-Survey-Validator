@@ -1,0 +1,90 @@
+---
+description: Smart Audit project configuration — architecture, tech stack, coding standards, and project structure (LTM)
+alwaysApply: true
+---
+
+# Project Configuration (LTM)
+
+## Project Overview
+
+**Project Name:** Smart Audit: GASTAT Semantic Guardian
+
+**Project Description:**
+A real-time AI data validation engine for GASTAT field surveys. It uses semantic reasoning to detect logical inconsistencies (Age/Experience/Education) that traditional rule-based systems miss.
+
+### Key Objectives
+
+- **Semantic Validation:** Identify illogical professional profiles (e.g., child prodigy errors, degree mismatches).
+- **Weighted Scoring:** Apply a fixed mathematical rubric to calculate a 0-100 Confidence Score.
+- **Immediate Feedback:** Provide enumerators with "Suggested Fixes" the moment they submit a record.
+
+## Tech Stack
+
+### Programming Languages
+
+- Python 3.11+ (Windows Environment)
+
+### Frameworks & Libraries
+
+- **LangChain v0.3.0+** (Latest modular structure)
+- **Streamlit** (Frontend/Dashboard UI)
+- **Pydantic v2** (Robust data schemas)
+- **Groq (Llama-3.3-70b-versatile)** (High-speed inference)
+
+### Development Environment
+
+- **IDE:** Cursor
+- **OS:** Windows 10/11
+- **Venv:** `.venv` using `python -m venv`
+
+## Architecture & Design
+
+### System Architecture
+
+The app follows a **Single-Process Streamlit Architecture**. The LangChain logic is decoupled into an `engine.py` module, which is called by the Streamlit UI.
+
+```mermaid
+flowchart LR
+    A[Streamlit UI] -->|SurveyData| B[Audit Engine]
+    B -->|Few-Shot Prompt| C[Llama-3.3 @ Groq]
+    C -->|Structured JSON| B
+    B -->|AuditResponse Object| A
+    A -->|State Management| D[st.session_state]
+```
+
+### Data Model
+
+- **Input (SurveyData):** `full_name`, `age`, `education`, `occupation`, `years_of_experience`.
+- **Output (AuditResponse):** `score` (int), `is_valid` (bool), `conflicts` (list), `explanation` (str), `suggested_fix` (str).
+
+## Standards & Conventions
+
+### Coding Standards (Strict)
+
+- **LangChain Imports:** Always use `langchain_core` for prompts and `langchain_groq` for the model. Never import from `langchain.prompts`.
+- **Structured Output:** Use `llm.with_structured_output(AuditResponse)` to ensure 100% JSON reliability.
+- **Prompt Template Escaping:** All literal curly braces in `ChatPromptTemplate` message strings (e.g., few-shot JSON examples) **must** be doubled: `{{` and `}}`. Single `{` / `}` are parsed as template variables and will cause `KeyError`.
+- **Scoring Rubric:**
+  - **Fatal (-50):** Biological/Physical impossibility.
+  - **Mismatch (-30):** Qualification vs. Specialized Role.
+  - **Outlier (-15):** Unlikely seniority/age ratio.
+- **Error Handling:** Wrap `audit_record()` calls in try/except to handle Groq API failures (missing key, rate limits, network errors) gracefully in the UI.
+
+## Project Structure
+
+```
+GASTAT-Smart-Audit/
+├── .cursor/rules/       # Cursor rule files (LTM + STM)
+├── app.py               # Main Streamlit Entry Point (Pages 1, 2, 3)
+├── engine.py            # LangChain LCEL & Logic
+├── models.py            # Pydantic Schemas
+├── prompts.py           # Few-shot examples & Scoring Prefix
+├── .env                 # GROQ_API_KEY (never commit)
+├── .gitignore           # Excludes .env, .venv, __pycache__
+└── requirements.txt
+```
+
+## Tokenization & Constraints
+
+- **Model:** Llama-3.3-70b (128k context window).
+- **Strategy:** Keep few-shot examples high-quality but minimal (5-7 examples) to maintain low latency for a "Real-time" feel.

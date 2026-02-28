@@ -1,0 +1,86 @@
+---
+description: Workflow state tracking — current phase, plan, rules, log, and items (STM)
+alwaysApply: true
+---
+
+# Workflow State (STM + Rules + Log)
+
+## State
+
+- **Phase:** COMPLETE
+- **Status:** DONE
+- **CurrentItem:** none
+
+## Plan
+
+1. **Environment Setup:** Create `requirements.txt` with LangChain v0.3, Streamlit, and Groq dependencies. Initialize `.env` template.
+2. **Data Modeling:** Create `models.py` using Pydantic v2 for `SurveyData` and `AuditResponse`.
+3. **Core Logic:** Create `prompts.py` containing the differentiated Few-Shot examples and the fixed mathematical scoring prefix.
+4. **Execution Engine:** Create `engine.py` to initialize the Groq model with `with_structured_output` and build the LCEL chain.
+5. **Frontend Development:**
+   - Create `app.py` with a Streamlit sidebar for data entry (Page 1).
+   - Implement `st.session_state` to store the audit results for the Dashboard (Page 2) and Report (Page 3).
+6. **Testing:** Run the "Faisal Al-Zahrani" test case through the Streamlit UI to verify 100% accuracy.
+
+## Rules
+
+### Global Rules
+
+- Always operate based on the current **Phase** and **Status** in the State section.
+- Update the State section after completing each step or when status changes.
+- Record all actions, decisions, and observations in the Log section.
+- Follow coding standards and conventions defined in `project_config.mdc`.
+- Strictly avoid `langchain.prompts` imports; use `langchain_core`.
+
+### Phase-Specific Rules
+
+- **ANALYZE:** Read-only. Gather requirements, clarify ambiguities, confirm tech stack. Do not write code.
+- **BLUEPRINT:** Draft the implementation plan. Do not write code until plan is approved (`NEEDS_PLAN_APPROVAL` -> user approves).
+- **CONSTRUCT:** Execute plan steps sequentially. Update State and Log after each step. Run linter checks on created files.
+- **VALIDATE:** Run test cases to verify correctness. Fix any bugs found, log them, then re-test.
+- **COMPLETE:** All steps done. No further code changes unless a new task is initiated.
+
+## Log
+
+- **2026-02-26 10:00** — Observation: Transitioned from ANALYZE to BLUEPRINT. User confirmed Streamlit/Windows stack.
+- **2026-02-26 10:05** — Decision: Decided to use `st.session_state` for in-memory storage to satisfy "Demo/No Database" constraint.
+- **2026-02-26 10:10** — Action: Drafted the initial Project Plan for implementation. Status set to NEEDS_PLAN_APPROVAL.
+- **2026-02-26 10:15** — Action: Plan approved. Transitioned to CONSTRUCT phase.
+- **2026-02-26 10:16** — Action: Created `requirements.txt` and `.env` template (Step 1 complete).
+- **2026-02-26 10:17** — Action: Created `models.py` with `SurveyData` and `AuditResponse` Pydantic v2 schemas (Step 2 complete).
+- **2026-02-26 10:18** — Action: Created `prompts.py` with 7 differentiated few-shot examples and scoring prefix (Step 3 complete).
+- **2026-02-26 10:19** — Action: Created `engine.py` with Groq LLM, `with_structured_output`, and LCEL chain (Step 4 complete).
+- **2026-02-26 10:20** — Action: Created `app.py` with 3-page Streamlit UI — Audit, Dashboard, Report (Step 5 complete).
+- **2026-02-26 10:25** — Action: Installed all pip dependencies into `.venv`. langchain-core 1.2.16, langchain-groq 1.1.2, streamlit 1.54.0 confirmed.
+- **2026-02-26 10:26** — Action: Transitioning to VALIDATE phase for Step 6 testing.
+- **2026-02-26 10:30** — Bug Fix: Escaped curly braces in `prompts.py` few-shot AI responses (`{` -> `{{`) to prevent LangChain `ChatPromptTemplate` from parsing JSON as template variables.
+- **2026-02-26 10:32** — Test Result: "Faisal Al-Zahrani" (Age 14, Master's Degree, Financial Analyst, 10 yrs exp) — Score: 0/100, is_valid: False, 3 Fatal conflicts detected. All assertions passed.
+- **2026-02-26 10:33** — Action: Phase transitioned from VALIDATE to COMPLETE. All 6 plan steps finished successfully.
+- **2026-02-26 10:40** — Review: Audited `project_config.mdc` against codebase. Added escaped-curly-braces rule, error handling guideline, tagged mermaid block, added `.gitignore` to project structure. Filled in Phase-Specific Rules in `workflow_state.mdc`. Created `.gitignore` file.
+- **2026-02-26 11:05** — Action: Implementing high-detail scoring rubric and real-time streaming UI.
+- **2026-02-26 11:12** — Action: Refactored `engine.py` with dual LCEL chains (`prompt | model`), added `stream_audit_explanation`, `stream_audit_explanation_sync`, and `safe_audit_record` fallback recovery.
+- **2026-02-26 11:15** — Action: Updated `app.py` to use `st.write_stream` for live explanation output and then render final structured fields (score/conflicts/suggested_fix) after stream completion.
+- **2026-02-26 11:18** — Validation: Fallback + streaming behavior checks passed (`Validation passed: fallback + streaming behavior`).
+- **2026-02-26 11:19** — Action: Streaming audit upgrade complete. State transitioned to COMPLETE/DONE.
+- **2026-02-26 11:35** — Action: Started High-Result Prompt Migration. Replacing structured and streaming system prompts with high-detail scoring rubric while preserving current output schema.
+- **2026-02-26 11:39** — Action: Updated `SYSTEM_PROMPT` and `FEW_SHOT_EXAMPLES` in `prompts.py` to high-result rubric with schema compatibility (`conflicts` as list of strings, `explanation`, `suggested_fix`).
+- **2026-02-26 11:40** — Action: Updated `STREAMING_SYSTEM_PROMPT` in `engine.py` to match the same full high-detail policy (`STREAMING_SYSTEM_PROMPT = SYSTEM_PROMPT`).
+- **2026-02-26 11:41** — Validation: Lints passed for `prompts.py`, `engine.py`, `app.py`, and `workflow_state.mdc`. Prompt template formatting validation passed.
+- **2026-02-26 11:42** — Action: High-Result Prompt Migration complete. State transitioned to COMPLETE/DONE.
+- **2026-02-28 07:22** — Action: Completed Streamlit Figma Redesign. Implemented custom two-column layout in `app.py`, created `.streamlit/config.toml` for UI theme, and refactored AI Validator layout natively without custom CSS. State transitioned to COMPLETE/DONE.
+
+## Items
+
+| Item ID | Text to Process |
+|---------|----------------|
+| item1 | Setup foundational models and requirements |
+| item2 | Implement LangChain engine with structured output |
+| item3 | Build Streamlit UI and link to engine |
+
+## Tokenization Results
+
+| Item ID | Summary | Token Count |
+|---------|---------|-------------|
+| item1 | requirements.txt, .env, models.py created | Complete |
+| item2 | engine.py with Groq LCEL chain + structured output | Complete |
+| item3 | app.py 3-page Streamlit UI linked to engine | Complete |
