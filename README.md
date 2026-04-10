@@ -109,4 +109,4 @@ Obtain an API key from [Groq Console](https://console.groq.com/).
 ![Streamlit App Screenshot](image/image-1.png)
 
 ![Streamlit App Screenshot](image/image.png)
-> This is a screenshot of the main interface of the application built using Streamlit.
+> This is a screenshot of the main interface of the application built using Streamlit.# Smart-Survey-Validator1
